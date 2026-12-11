@@ -732,7 +732,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         Quero agendar minha consulta
       </a>
       <div class="hero-micro">
-        <span>Retorno em até 24h</span>
+        <span>Consulta de 40 a 60 min</span>
         <span>Atendimento direto pelo WhatsApp</span>
         <span>Particular e convênios</span>
       </div>
@@ -842,7 +842,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="step">
         <div class="step-num">1</div>
         <h3>Você entra em contato</h3>
-        <p>Mande uma mensagem pelo WhatsApp com seu nome e o tipo de diagnóstico recebido. A equipe retorna em até 24h para confirmar data e horário.</p>
+        <p>Mande uma mensagem pelo WhatsApp com seu nome e o tipo de diagnóstico recebido. A equipe responde pelo WhatsApp para confirmar data e horário.</p>
       </div>
       <div class="step">
         <div class="step-num">2</div>
@@ -941,7 +941,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           O Dr. Gabriel atende por convênio?
           <span class="faq-icon"><svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><path d="M5 1v8M1 5h8"/></svg></span>
         </button>
-        <div class="faq-a">O atendimento é realizado pela Sensumed Oncologia, parte do grupo Oncoclínicas®. Para verificar quais convênios são aceitos e condições atuais, entre em contato pelo WhatsApp — a equipe responde em até 24h.</div>
+        <div class="faq-a">O atendimento é realizado pela Sensumed Oncologia, parte do grupo Oncoclínicas®. Para verificar quais convênios são aceitos e condições atuais, entre em contato pelo WhatsApp.</div>
       </div>
       <div class="faq-item">
         <button class="faq-q">
@@ -956,6 +956,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="faq-icon"><svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><path d="M5 1v8M1 5h8"/></svg></span>
         </button>
         <div class="faq-a">A primeira consulta costuma durar entre 40 e 60 minutos. O Dr. Gabriel dedica tempo para revisar seus exames com atenção e responder todas as dúvidas — sem pressa.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          O que devo levar na primeira consulta?
+          <span class="faq-icon"><svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><path d="M5 1v8M1 5h8"/></svg></span>
+        </button>
+        <div class="faq-a">Leve os laudos e exames que você já tem: resultado da biópsia, exames de imagem e de sangue, além da lista dos remédios que usa. Se ainda não tiver todos, agende mesmo assim — a equipe orienta pelo WhatsApp.</div>
       </div>
       <div class="faq-item">
         <button class="faq-q">
@@ -1015,7 +1022,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="cta-final-micro">
       <span>Atendimento em Manaus</span>
       <span>Oncoclínicas®</span>
-      <span>Retorno em até 24h</span>
+      <span>Consulta de 40 a 60 min</span>
     </div>
     <p class="consent-note" style="margin:1.25rem auto 0; text-align:center;">Ao entrar em contato, você concorda com o tratamento dos seus dados conforme nossa <a href="privacidade.html">Política de Privacidade</a>.</p>
   </div>
@@ -1234,6 +1241,29 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   }
   settingsLink.addEventListener('click', reopenForEditing);
   if (settingsLinkFooter) settingsLinkFooter.addEventListener('click', reopenForEditing);
+</script>
+<script>
+  // Origem Google Ads: mensagem do WhatsApp identifica quem veio do Google
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var fromGoogle = q.has('gclid') || q.has('gbraid') || q.has('wbraid') || (q.get('utm_source') || '').toLowerCase() === 'google';
+    try {
+      if (fromGoogle) sessionStorage.setItem('origem_google', '1');
+      fromGoogle = fromGoogle || sessionStorage.getItem('origem_google') === '1';
+    } catch (e) {}
+    var waLinks = document.querySelectorAll('a[href^="https://wa.me/5592981644892"]');
+    if (fromGoogle) {
+      var msg = encodeURIComponent('Olá, vim pelo Google e gostaria de agendar uma consulta com o Dr. Gabriel Kamei.');
+      waLinks.forEach(function (a) { a.href = 'https://wa.me/5592981644892?text=' + msg; });
+    }
+    // Evento de conversão para o GTM (sem nenhum dado de saúde)
+    waLinks.forEach(function (a) {
+      a.addEventListener('click', function () {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: 'contato_whatsapp', cta_id: a.getAttribute('data-cta-id') || 'rodape' });
+      });
+    });
+  })();
 </script>
 
 </body>
