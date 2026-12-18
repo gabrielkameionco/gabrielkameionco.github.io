@@ -6,16 +6,15 @@
   <!-- O container só é injetado pela função gtmLoad(), chamada após consentimento do usuário. -->
   <script>
     window.dataLayer = window.dataLayer || [];
-    function gtagConsentDefault() {
-      window.dataLayer.push({
-        'event': 'default_consent',
-        'analytics_storage': 'denied',
-        'ad_storage': 'denied',
-        'ad_user_data': 'denied',
-        'ad_personalization': 'denied'
-      });
-    }
-    gtagConsentDefault();
+    function gtag(){ window.dataLayer.push(arguments); }
+    // Consent Mode v2: tudo negado por padrão até o visitante escolher no banner.
+    gtag('consent', 'default', {
+      'analytics_storage': 'denied',
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'wait_for_update': 500
+    });
 
     function gtmLoad() {
       if (window.__gtmLoaded) return;
@@ -1178,13 +1177,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   function applyConsent(record) {
     if (!record) return;
     window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({
-      'event': 'consent_update',
+    gtag('consent', 'update', {
       'analytics_storage': record.analytics ? 'granted' : 'denied',
       'ad_storage': record.advertising ? 'granted' : 'denied',
       'ad_user_data': record.advertising ? 'granted' : 'denied',
-      'ad_personalization': record.advertising ? 'granted' : 'denied'
+      'ad_personalization': 'denied'
     });
+    window.dataLayer.push({ 'event': 'consent_update' });
     // GTM carrega se qualquer uma das categorias não-essenciais for aceita,
     // já que o próprio container distribui os sinais de consentimento às tags
     // de análise (GA4) e de publicidade (Google Ads / Meta Pixel) configuradas nele.
